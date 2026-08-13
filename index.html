@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GameBox Offline Arcade</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #070b14;
+    --card: #111a29;
+    --card2: #18243a;
+    --border: #293750;
+    --text: #f5f7ff;
+    --muted: #91a0b8;
+    --purple: #7c5cff;
+    --green: #28d6a0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #30257a55,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            #0b8d7050,
+            transparent 25%
+        ),
+        var(--bg);
+
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: #080d17dd;
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.offline {
+    color: #59e5b1;
+
+    font-size: 13px;
+
+    background: #10291f;
+
+    border: 1px solid #20573f;
+
+    padding: 9px 14px;
+
+    border-radius: 30px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 75px 6% 40px;
+}
+
+.kicker {
+    color: #9b8cff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(
+        45px,
+        7vw,
+        78px
+    );
+
+    line-height: .95;
+
+    letter-spacing: -4px;
+
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: var(--muted);
+
+    max-width: 650px;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+/* =========================
+   FEATURE TAGS
+========================= */
+
+.features {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.feature {
+    background: #111a29;
+
+    border: 1px solid var(--border);
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+    color: #bbc6d8;
+
+    font-size: 13px;
+}
+
+/* =========================
+   GAME GRID
+========================= */
+
+.games {
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 20px 6% 80px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(210px, 1fr)
+        );
+
+    gap: 20px;
+}
+
+.game-card {
+    background:
+        linear-gradient(
+            145deg,
+            #121c2d,
+            #0d1522
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    transition: .25s;
+
+    box-shadow:
+        0 10px 35px #0004;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #566989;
+
+    box-shadow:
+        0 25px 60px #0007;
+}
+
+/* =========================
+   GAME COVER
+========================= */
+
+.cover {
+    height: 145px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 65px;
+
+    position: relative;
+}
+
+.cover::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent,
+            #0004
+        );
+}
+
+.memory-cover {
+    background:
+        linear-gradient(
+            135deg,
+            #5035d7,
+            #168fc0
+        );
+}
+
+.ttt-cover {
+    background:
+        linear-gradient(
+            135deg,
+            #087b5d,
+            #1bd3a5
+        );
+}
+
+.snake-cover {
+    background:
+        linear-gradient(
+            135deg,
+            #d24769,
+            #63213f
+        );
+}
+
+.reaction-cover {
+    background:
+        linear-gradient(
+            135deg,
+            #df8a24,
+            #ad3179
+        );
+}
+
+.guess-cover {
+    background:
+        linear-gradient(
+            135deg,
+            #2758c9,
+            #182149
+        );
+}
+
+/* =========================
+   CARD INFO
+========================= */
+
+.game-info {
+    padding: 19px;
+}
+
+.game-info h2 {
+    font-size: 20px;
+
+    margin-bottom: 7px;
+}
+
+.game-info p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    min-height: 42px;
+
+    margin-bottom: 15px;
+}
+
+.play-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: var(--purple);
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.play-button:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.15);
+}
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+#gameScreen {
+    position: fixed;
+
+    inset: 0;
+
+    background: var(--bg);
+
+    z-index: 200;
+
+    display: none;
+
+    overflow-y: auto;
+}
+
+.game-header {
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: #0b111d;
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 5;
+}
+
+.back-button {
+    background: #172238;
+
+    color: white;
+
+    border: 1px solid var(--border);
+
+    padding: 9px 15px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.game-name {
+    font-weight: bold;
+}
+
+.game-score {
+    color: #65e6b4;
+
+    font-weight: bold;
+}
+
+.game-container {
+    min-height:
+        calc(
+            100vh - 70px
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.game-panel {
+    width:
+        min(
+            600px,
+            95vw
+        );
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 30px 80px #0008;
+
+    text-align: center;
+}
+
+.game-panel h2 {
+    margin-bottom: 8px;
+}
+
+.description {
+    color: var(--muted);
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+.action-button {
+    border: none;
+
+    background: var(--purple);
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* =========================
+   MEMORY
+========================= */
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.memory-card {
+    height: 90px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #1b2940;
+
+    color: white;
+
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+.memory-card.open {
+    background: #30476a;
+}
+
+.memory-card.matched {
+    background: #124638;
+}
+
+/* =========================
+   TIC TAC TOE
+========================= */
+
+.ttt-grid {
+    width:
+        min(
+            380px,
+            100%
+        );
+
+    margin: 20px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.ttt-cell {
+    aspect-ratio: 1;
+
+    border: 1px solid var(--border);
+
+    background: #18243a;
+
+    color: white;
+
+    border-radius: 15px;
+
+    font-size: 50px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   SNAKE
+========================= */
+
+#snakeCanvas {
+    width:
+        min(
+            500px,
+            100%
+        );
+
+    aspect-ratio: 1;
+
+    display: block;
+
+    margin: 10px auto 20px;
+
+    background: #07150f;
+
+    border:
+        1px solid
+        #28503f;
+
+    border-radius: 15px;
+}
+
+/* =========================
+   REACTION GAME
+========================= */
+
+.reaction-box {
+    height: 280px;
+
+    border-radius: 18px;
+
+    background: #18243a;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    margin-bottom: 20px;
+}
+
+/* =========================
+   NUMBER GAME
+========================= */
+
+.big-number {
+    font-size: 70px;
+
+    font-weight: 900;
+
+    margin: 15px;
+}
+
+.guess-input {
+    width: 100%;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background: #0b1220;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+
+    margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+
+    color: #68768e;
+
+    padding: 30px;
+
+    font-size: 12px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .memory-card {
+        height: 70px;
+
+        font-size: 28px;
+    }
+
+    .game-panel {
+        padding: 20px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HOME PAGE
+===================================================== -->
+
+<header>
+
+    <div class="logo">
+        GAME<span>BOX</span>
+    </div>
+
+    <div class="offline">
+        ● 100% OFFLINE
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="kicker">
+        YOUR OFFLINE ARCADE
+    </div>
+
+    <h1>
+        PLAY MORE.<br>
+        <span>CONNECT NEVER.</span>
+    </h1>
+
+    <p>
+        Welcome to GameBox — a collection of fun
+        mini-games that works completely offline.
+        No internet connection, no server and no
+        external libraries are required.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            🎮 5 Games
+        </div>
+
+        <div class="feature">
+            ⚡ Instant Play
+        </div>
+
+        <div class="feature">
+            📱 Mobile Friendly
+        </div>
+
+        <div class="feature">
+            🔒 Offline
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME CARDS
+===================================================== -->
+
+<section class="games">
+
+    <!-- MEMORY -->
+
+    <article class="game-card">
+
+        <div class="cover memory-cover">
+            🧠
+        </div>
+
+        <div class="game-info">
+
+            <h2>
+                Memory Match
+            </h2>
+
+            <p>
+                Find every matching pair
+                using as few moves as possible.
+            </p>
+
+            <button
+                class="play-button"
+                onclick="openGame('memory')">
+
+                PLAY NOW
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <!-- TIC TAC TOE -->
+
+    <article class="game-card">
+
+        <div class="cover ttt-cover">
+            ❌
+        </div>
+
+        <div class="game-info">
+
+            <h2>
+                Tic Tac Toe
+            </h2>
+
+            <p>
+                Challenge the computer
+                in the classic 3×3 battle.
+            </p>
+
+            <button
+                class="play-button"
+                onclick="openGame('ttt')">
+
+                PLAY NOW
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <!-- SNAKE -->
+
+    <article class="game-card">
+
+        <div class="cover snake-cover">
+            🐍
+        </div>
+
+        <div class="game-info">
+
+            <h2>
+                Snake
+            </h2>
+
+            <p>
+                Eat the food, grow longer
+                and survive as long as possible.
+            </p>
+
+            <button
+                class="play-button"
+                onclick="openGame('snake')">
+
+                PLAY NOW
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <!-- REACTION -->
+
+    <article class="game-card">
+
+        <div class="cover reaction-cover">
+            ⚡
+        </div>
+
+        <div class="game-info">
+
+            <h2>
+                Reaction Rush
+            </h2>
+
+            <p>
+                Test your reaction speed
+                and beat your best time.
+            </p>
+
+            <button
+                class="play-button"
+                onclick="openGame('reaction')">
+
+                PLAY NOW
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <!-- NUMBER -->
+
+    <article class="game-card">
+
+        <div class="cover guess-cover">
+            🎯
+        </div>
+
+        <div class="game-info">
+
+            <h2>
+                Number Hunter
+            </h2>
+
+            <p>
+                Guess the secret number
+                between 1 and 100.
+            </p>
+
+            <button
+                class="play-button"
+                onclick="openGame('guess')">
+
+                PLAY NOW
+
+            </button>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<footer>
+
+    GAMEBOX OFFLINE •
+    HTML + CSS + JavaScript •
+    No Internet Required
+
+</footer>
+
+
+<!-- =====================================================
+     GAME SCREEN
+===================================================== -->
+
+<div id="gameScreen">
+
+    <div class="game-header">
+
+        <button
+            class="back-button"
+            onclick="closeGame()">
+
+            ← Arcade
+
+        </button>
+
+        <div
+            class="game-name"
+            id="gameName">
+
+            Game
+
+        </div>
+
+        <div
+            class="game-score"
+            id="gameScore">
+
+        </div>
+
+    </div>
+
+
+    <div class="game-container">
+
+        <div
+            class="game-panel"
+            id="gamePanel">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   GENERAL VARIABLES
+===================================================== */
+
+const gameScreen =
+    document.getElementById(
+        "gameScreen"
+    );
+
+const gamePanel =
+    document.getElementById(
+        "gamePanel"
+    );
+
+const gameName =
+    document.getElementById(
+        "gameName"
+    );
+
+let snakeInterval = null;
+
+
+/* =====================================================
+   OPEN GAME
+===================================================== */
+
+function openGame(game) {
+
+    gameScreen.style.display =
+        "block";
+
+
+    if (snakeInterval) {
+
+        clearInterval(
+            snakeInterval
+        );
+
+    }
+
+
+    if (game === "memory") {
+
+        gameName.textContent =
+            "🧠 Memory Match";
+
+        startMemory();
+
+    }
+
+
+    if (game === "ttt") {
+
+        gameName.textContent =
+            "❌ Tic Tac Toe";
+
+        startTicTacToe();
+
+    }
+
+
+    if (game === "snake") {
+
+        gameName.textContent =
+            "🐍 Snake";
+
+        startSnake();
+
+    }
+
+
+    if (game === "reaction") {
+
+        gameName.textContent =
+            "⚡ Reaction Rush";
+
+        startReaction();
+
+    }
+
+
+    if (game === "guess") {
+
+        gameName.textContent =
+            "🎯 Number Hunter";
+
+        startGuess();
+
+    }
+
+}
+
+
+/* =====================================================
+   CLOSE GAME
+===================================================== */
+
+function closeGame() {
+
+    if (snakeInterval) {
+
+        clearInterval(
+            snakeInterval
+        );
+
+    }
+
+
+    gameScreen.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   MEMORY MATCH
+===================================================== */
+
+function startMemory() {
+
+    const symbols = [
+
+        "🍕",
+        "🚀",
+        "🎮",
+        "🐼",
+        "🍕",
+        "🚀",
+        "🎮",
+        "🐼"
+
+    ];
+
+
+    symbols.sort(
+        () => Math.random() - 0.5
+    );
+
+
+    let selected = [];
+
+    let moves = 0;
+
+    let matched = 0;
+
+
+    gamePanel.innerHTML = `
+
+        <h2>
+            Find All The Pairs
+        </h2>
+
+        <p
+            class="description"
+            id="memoryMessage">
+
+            Moves: 0
+
+        </p>
+
+        <div
+            class="memory-grid"
+            id="memoryGrid">
+        </div>
+
+        <button
+            class="action-button"
+            onclick="startMemory()">
+
+            NEW GAME
+
+        </button>
+
+    `;
+
+
+    const grid =
+        document.getElementById(
+            "memoryGrid"
+        );
+
+
+    symbols.forEach(
+        symbol => {
+
+            const card =
+                document.createElement(
+                    "button"
+                );
+
+
+            card.className =
+                "memory-card";
+
+
+            card.textContent =
+                "?";
+
+
+            card.dataset.symbol =
+                symbol;
+
+
+            card.onclick =
+                function () {
+
+                    if (
+                        selected.length >= 2 ||
+                        card.classList.contains(
+                            "matched"
+                        ) ||
+                        card.classList.contains(
+                            "open"
+                        )
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    card.textContent =
+                        symbol;
+
+
+                    card.classList.add(
+                        "open"
+                    );
+
+
+                    selected.push(
+                        card
+                    );
+
+
+                    moves++;
+
+
+                    document
+                        .getElementById(
+                            "memoryMessage"
+                        )
+                        .textContent =
+                        "Moves: " +
+                        moves;
+
+
+                    if (
+                        selected.length === 2
+                    ) {
+
+                        if (
+                            selected[0]
+                                .dataset
+                                .symbol ===
+                            selected[1]
+                                .dataset
+                                .symbol
+                        ) {
+
+                            selected.forEach(
+                                card => {
+
+                                    card.classList
+                                        .add(
+                                            "matched"
+                                        );
+
+                                }
+                            );
+
+
+                            matched += 2;
+
+                            selected = [];
+
+
+                            if (
+                                matched ===
+                                symbols.length
+                            ) {
+
+                                document
+                                    .getElementById(
+                                        "memoryMessage"
+                                    )
+                                    .textContent =
+                                    "🎉 You won in " +
+                                    moves +
+                                    " moves!";
+
+                            }
+
+                        } else {
+
+                            setTimeout(
+                                function () {
+
+                                    selected.forEach(
+                                        card => {
+
+                                            card.textContent =
+                                                "?";
+
+                                            card.classList
+                                                .remove(
+                                                    "open"
+                                                );
+
+                                        }
+                                    );
+
+
+                                    selected = [];
+
+                                },
+                                650
+                            );
+
+                        }
+
+                    }
+
+                };
+
+
+            grid.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   TIC TAC TOE
+===================================================== */
+
+function startTicTacToe() {
+
+    let board =
+        Array(9).fill("");
+
+
+    let gameOver =
+        false;
+
+
+    gamePanel.innerHTML = `
+
+        <h2>
+            Tic Tac Toe
+        </h2>
+
+        <p
+            class="description"
+            id="tttMessage">
+
+            You are X. Your turn.
+
+        </p>
+
+        <div
+            class="ttt-grid"
+            id="tttGrid">
+        </div>
+
+        <button
+            class="action-button"
+            onclick="startTicTacToe()">
+
+            RESTART
+
+        </button>
+
+    `;
+
+
+    const grid =
+        document.getElementById(
+            "tttGrid"
+        );
+
+
+    function getWinner() {
+
+        const lines = [
+
+            [0,1,2],
+            [3,4,5],
+            [6,7,8],
+
+            [0,3,6],
+            [1,4,7],
+            [2,5,8],
+
+            [0,4,8],
+            [2,4,6]
+
+        ];
+
+
+        for (
+            const line of lines
+        ) {
+
+            const [
+                a,
+                b,
+                c
+            ] = line;
+
+
+            if (
+                board[a] &&
+                board[a] === board[b] &&
+                board[a] === board[c]
+            ) {
+
+                return board[a];
+
+            }
+
+        }
+
+
+        if (
+            board.every(
+                cell => cell !== ""
+            )
+        ) {
+
+            return "DRAW";
+
+        }
+
+
+        return null;
+
+    }
+
+
+    function finish(result) {
+
+        gameOver = true;
+
+
+        const message =
+            document.getElementById(
+                "tttMessage"
+            );
+
+
+        if (
+            result === "X"
+        ) {
+
+            message.textContent =
+                "🏆 You win!";
+
+        } else if (
+            result === "O"
+        ) {
+
+            message.textContent =
+                "🤖 Computer wins!";
+
+        } else {
+
+            message.textContent =
+                "🤝 Draw game!";
+
+        }
+
+    }
+
+
+    function computerMove() {
+
+        if (gameOver) {
+
+            return;
+
+        }
+
+
+        const free =
+            board
+                .map(
+                    (
+                        value,
+                        index
+                    ) =>
+                    value === ""
+                    ? index
+                    : null
+                )
+                .filter(
+                    value =>
+                    value !== null
+                );
+
+
+        if (
+            free.length === 0
+        ) {
+
+            return;
+
+        }
+
+
+        const randomIndex =
+            Math.floor(
+                Math.random() *
+                free.length
+            );
+
+
+        board[
+            free[randomIndex]
+        ] = "O";
+
+
+        render();
+
+
+        const result =
+            getWinner();
+
+
+        if (result) {
+
+            finish(result);
+
+        }
+
+    }
+
+
+    function render() {
+
+        grid.innerHTML = "";
+
+
+        board.forEach(
+            (
+                value,
+                index
+            ) => {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.className =
+                    "ttt-cell";
+
+
+                button.textContent =
+                    value;
+
+
+                button.onclick =
+                    function () {
+
+                        if (
+                            gameOver ||
+                            board[index] !== ""
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        board[index] =
+                            "X";
+
+
+                        render();
+
+
+                        const result =
+                            getWinner();
+
+
+                        if (result) {
+
+                            finish(
+                                result
+                            );
+
+                            return;
+
+                        }
+
+
+                        setTimeout(
+                            computerMove,
+                            300
+                        );
+
+                    };
+
+
+                grid.appendChild(
+                    button
+                );
+
+            }
+        );
+
+    }
+
+
+    render();
+
+}
+
+
+/* =====================================================
+   SNAKE
+===================================================== */
+
+function startSnake() {
+
+    gamePanel.innerHTML = `
+
+        <h2>
+            Snake
+        </h2>
+
+        <p class="description">
+
+            Use WASD or Arrow Keys.
+            Eat the food and grow!
+
+        </p>
+
+        <canvas
+            id="snakeCanvas"
+            width="500"
+            height="500">
+        </canvas>
+
+        <button
+            class="action-button"
+            onclick="startSnake()">
+
+            RESTART
+
+        </button>
+
+    `;
+
+
+    const canvas =
+        document.getElementById(
+            "snakeCanvas"
+        );
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    const cell =
+        25;
+
+
+    const size =
+        20;
+
+
+    let snake = [
+
+        {
+            x: 10,
+            y: 10
+        }
+
+    ];
+
+
+    let direction = {
+
+        x: 1,
+        y: 0
+
+    };
+
+
+    let food = {
+
+        x: 15,
+        y: 10
+
+    };
+
+
+    let score = 0;
+
+    let dead = false;
+
+
+    function createFood() {
+
+        do {
+
+            food = {
+
+                x:
+                    Math.floor(
+                        Math.random() *
+                        size
+                    ),
+
+                y:
+                    Math.floor(
+                        Math.random() *
+                        size
+                    )
+
+            };
+
+        } while (
+            snake.some(
+                part =>
+                part.x === food.x &&
+                part.y === food.y
+            )
+        );
+
+    }
+
+
+    function draw() {
+
+        ctx.fillStyle =
+            "#07150f";
+
+
+        ctx.fillRect(
+            0,
+            0,
+            500,
+            500
+        );
+
+
+        /* Food */
+
+        ctx.fillStyle =
+            "#ff5d73";
+
+
+        ctx.fillRect(
+            food.x * cell,
+            food.y * cell,
+            cell - 2,
+            cell - 2
+        );
+
+
+        /* Snake */
+
+        snake.forEach(
+            (
+                part,
+                index
+            ) => {
+
+                ctx.fillStyle =
+                    index === 0
+                    ? "#75edc2"
+                    : "#28b887";
+
+
+                ctx.fillRect(
+                    part.x * cell,
+                    part.y * cell,
+                    cell - 2,
+                    cell - 2
+                );
+
+            }
+        );
+
+
+        ctx.fillStyle =
+            "white";
+
+
+        ctx.font =
+            "bold 16px Arial";
+
+
+        ctx.fillText(
+            "Score: " +
+            score,
+            12,
+            22
+        );
+
+    }
+
+
+    function update() {
+
+        if (dead) {
+
+            return;
+
+        }
+
+
+        const head = {
+
+            x:
+                snake[0].x +
+                direction.x,
+
+            y:
+                snake[0].y +
+                direction.y
+
+        };
+
+
+        /* Wall collision */
+
+        if (
+            head.x < 0 ||
+            head.x >= size ||
+            head.y < 0 ||
+            head.y >= size
+        ) {
+
+            gameOver();
+
+            return;
+
+        }
+
+
+        /* Self collision */
+
+        if (
+            snake.some(
+                part =>
+                part.x === head.x &&
+                part.y === head.y
+            )
+        ) {
+
+            gameOver();
+
+            return;
+
+        }
+
+
+        snake.unshift(
+            head
+        );
+
+
+        /* Eat food */
+
+        if (
+            head.x === food.x &&
+            head.y === food.y
+        ) {
+
+            score++;
+
+            createFood();
+
+        } else {
+
+            snake.pop();
+
+        }
+
+
+        draw();
+
+    }
+
+
+    function gameOver() {
+
+        dead = true;
+
+
+        clearInterval(
+            snakeInterval
+        );
+
+
+        draw();
+
+
+        ctx.fillStyle =
+            "white";
+
+
+        ctx.font =
+            "bold 32px Arial";
+
+
+        ctx.textAlign =
+            "center";
+
+
+        ctx.fillText(
+            "GAME OVER",
+            250,
+            250
+        );
+
+
+        ctx.font =
+            "16px Arial";
+
+
+        ctx.fillText(
+            "Score: " +
+            score,
+            250,
+            280
+        );
+
+
+        ctx.textAlign =
+            "left";
+
+    }
+
+
+    window.onkeydown =
+        function (event) {
+
+            const key =
+                event.key.toLowerCase();
+
+
+            const moves = {
+
+                w: [0,-1],
+
+                arrowup: [0,-1],
+
+                s: [0,1],
+
+                arrowdown: [0,1],
+
+                a: [-1,0],
+
+                arrowleft: [-1,0],
+
+                d: [1,0],
+
+                arrowright: [1,0]
+
+            };
+
+
+            const move =
+                moves[key];
+
+
+            if (!move) {
+
+                return;
+
+            }
+
+
+            if (
+                move[0] ===
+                -direction.x &&
+                move[1] ===
+                -direction.y
+            ) {
+
+                return;
+
+            }
+
+
+            direction = {
+
+                x: move[0],
+
+                y: move[1]
+
+            };
+
+
+            event.preventDefault();
+
+        };
+
+
+    snakeInterval =
+        setInterval(
+            update,
+            110
+        );
+
+
+    draw();
+
+}
+
+
+/* =====================================================
+   REACTION RUSH
+===================================================== */
+
+function startReaction() {
+
+    let timer;
+
+    let ready =
+        false;
+
+    let startTime;
+
+
+    gamePanel.innerHTML = `
+
+        <h2>
+            Reaction Rush
+        </h2>
+
+        <p
+            class="description"
+            id="reactionMessage">
+
+            Press START and wait for the
+            green signal.
+
+        </p>
+
+        <div
+            class="reaction-box"
+            id="reactionBox">
+
+            READY?
+
+        </div>
+
+        <button
+            class="action-button"
+            id="reactionStart">
+
+            START
+
+        </button>
+
+    `;
+
+
+    const box =
+        document.getElementById(
+            "reactionBox"
+        );
+
+
+    const start =
+        document.getElementById(
+            "reactionStart"
+        );
+
+
+    const message =
+        document.getElementById(
+            "reactionMessage"
+        );
+
+
+    start.onclick =
+        function () {
+
+            clearTimeout(
+                timer
+            );
+
+
+            ready = false;
+
+
+            box.textContent =
+                "WAIT...";
+
+
+            box.style.background =
+                "#702638";
+
+
+            timer =
+                setTimeout(
+                    function () {
+
+                        ready = true;
+
+                        startTime =
+                            performance.now();
+
+                        box.textContent =
+                            "CLICK!";
+
+                        box.style.background =
+                            "#123e35";
+
+                    },
+                    1000 +
+                    Math.random() *
+                    2500
+                );
+
+        };
+
+
+    box.onclick =
+        function () {
+
+            if (!ready) {
+
+                message.textContent =
+                    "❌ Too early! Try again.";
+
+                return;
+
+            }
+
+
+            const time =
+                Math.round(
+                    performance.now() -
+                    startTime
+                );
+
+
+            ready = false;
+
+
+            box.textContent =
+                time +
+                " ms";
+
+
+            box.style.background =
+                "#18243a";
+
+
+            if (
+                time < 250
+            ) {
+
+                message.textContent =
+                    "🔥 Incredible reaction!";
+
+            } else if (
+                time < 400
+            ) {
+
+                message.textContent =
+                    "⚡ Great reaction!";
+
+            } else {
+
+                message.textContent =
+                    "👍 Keep practicing!";
+
+            }
+
+        };
+
+}
+
+
+/* =====================================================
+   NUMBER HUNTER
+===================================================== */
+
+function startGuess() {
+
+    const secret =
+        Math.floor(
+            Math.random() *
+            100
+        ) + 1;
+
+
+    let attempts = 0;
+
+
+    gamePanel.innerHTML = `
+
+        <h2>
+            Number Hunter
+        </h2>
+
+        <p class="description">
+
+            I have selected a number
+            between 1 and 100.
+
+        </p>
+
+        <div class="big-number">
+            ?
+        </div>
+
+        <input
+            id="guessInput"
+            class="guess-input"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Enter your guess"
+        >
+
+        <button
+            id="guessButton"
+            class="action-button">
+
+            GUESS
+
+        </button>
+
+        <p
+            class="description"
+            id="guessMessage">
+
+        </p>
+
+        <button
+            class="action-button"
+            onclick="startGuess()">
+
+            NEW GAME
+
+        </button>
+
+    `;
+
+
+    const input =
+        document.getElementById(
+            "guessInput"
+        );
+
+
+    const button =
+        document.getElementById(
+            "guessButton"
+        );
+
+
+    const message =
+        document.getElementById(
+            "guessMessage"
+        );
+
+
+    function makeGuess() {
+
+        const value =
+            Number(
+                input.value
+            );
+
+
+        if (
+            value < 1 ||
+            value > 100
+        ) {
+
+            message.textContent =
+                "Please enter a number from 1 to 100.";
+
+            return;
+
+        }
+
+
+        attempts++;
+
+
+        if (
+            value === secret
+        ) {
+
+            message.textContent =
+                "🎉 Correct! You found it in " +
+                attempts +
+                " attempts.";
+
+
+            button.disabled =
+                true;
+
+
+            return;
+
+        }
+
+
+        if (
+            value < secret
+        ) {
+
+            message.textContent =
+                "📈 Too low! Try a higher number.";
+
+        } else {
+
+            message.textContent =
+                "📉 Too high! Try a lower number.";
+
+        }
+
+
+        input.select();
+
+    }
+
+
+    button.onclick =
+        makeGuess;
+
+
+    input.onkeydown =
+        function (event) {
+
+            if (
+                event.key ===
+                "Enter"
+            ) {
+
+                makeGuess();
+
+            }
+
+        };
+
+}
+
+</script>
+
+</body>
+</html>
